@@ -1,0 +1,20 @@
+# Life OS — Autopilot Interrupts for Hermes Agent
+jobs:
+  - name: life-os-interrupt-1100
+    schedule: "0 11 * * *"
+    prompt: "Run Life OS Autopilot Check-In in the user's language: Ask what they are avoiding right now by doing what they're doing."
+  - name: life-os-interrupt-1330
+    schedule: "30 13 * * *"
+    prompt: "Run Life OS Autopilot Check-In in the user's language: If someone filmed the last two hours, what would they conclude they want from life?"
+  - name: life-os-interrupt-1515
+    schedule: "15 15 * * *"
+    prompt: "Run Life OS Autopilot Check-In in the user's language: Are they moving toward the life they hate or the life they want?"
+  - name: life-os-interrupt-1700
+    schedule: "0 17 * * *"
+    prompt: "Run Life OS Autopilot Check-In in the user's language: What is the most important thing they are pretending isn't important?"
+  - name: life-os-interrupt-1930
+    schedule: "30 19 * * *"
+    prompt: "Run Life OS Autopilot Check-In in the user's language: What did they do today out of identity protection rather than genuine desire?"
+  - name: life-os-interrupt-2100
+    schedule: "0 21 * * *"
+    prompt: "Run Life OS Autopilot Check-In in the user's language: When did they feel most alive today, and when did they feel most dead?"
