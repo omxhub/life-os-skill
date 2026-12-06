@@ -1,5 +1,9 @@
 # Life OS Protocol — Universal AI Agent Skill
 
+[English](#english) | [العربية](#العربية)
+
+<a id="english"></a>
+
 An interactive **1-Day Life Reset & Life RPG Operating System** built around identity shifting, teleology (uncovering hidden goals behind behavior), and cybernetic feedback loops.
 
 ## Why It Works in Any Language
@@ -38,3 +42,48 @@ git clone https://github.com/omxhub/life-os-skill.git ~/.claude/skills/life-os-p
 ## License
 
 MIT License — © 2026 omxhub. See [LICENSE](LICENSE).
+
+---
+
+<a id="العربية"></a>
+
+# بروتوكول Life OS — مهارة شاملة لوكلاء الذكاء الاصطناعي
+
+نظام تفاعلي لـ **إعادة ضبط الحياة في يوم واحد (1-Day Life Reset)** و**نظام تشغيل الحياة بأسلوب ألعاب تقمص الأدوار (Life RPG)**، مبني على تغيير الهوية، والغائية (كشف الأهداف الخفية وراء السلوك)، وحلقات التغذية الراجعة السيبرانية.
+
+## لماذا تعمل المهارة بأي لغة؟
+
+تفرض المهارة **تكيّفًا لغويًا شاملًا وصارمًا**: أيًا كانت اللغة التي تبدأ بها رسالتك الأولى (العربية، الإنجليزية، الإسبانية، الفرنسية، اليابانية، إلخ)، يدير الوكيل الجلسة كاملةً—بما في ذلك الأسئلة، والملاحظات الصريحة، ومقاطعات كسر الروتين، ولوحة تحكم Life RPG النهائية—باللغة نفسها بشكل طبيعي وأصيل دون ترجمة حرفية.
+
+## التثبيت السريع
+
+### 1. Hermes Agent
+استنسخ المهارة داخل مجلد مهارات Hermes:
+
+```bash
+git clone https://github.com/omxhub/life-os-skill.git ~/.hermes/skills/life-os-protocol
+```
+
+*(اختياري)* أضف مهام التنبيه اليومية الست لكسر الوضع التلقائي من ملف [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) إلى جدولة cron في Hermes (`11:00`، `13:30`، `15:15`، `17:00`، `19:30`، و`21:00`).
+
+### 2. Claude Code / Cursor / Codex
+انسخ ملف `SKILL.md` إلى مجلد المهارات أو القواعد الخاص بالوكيل:
+
+- **Claude Code:** `~/.claude/skills/life-os-protocol/SKILL.md` (أو `.claude/skills/life-os-protocol/SKILL.md` داخل المشروع)
+- **Cursor:** `.cursor/skills/life-os-protocol/SKILL.md` (أو `.cursor/rules/`)
+- **Codex:** `~/.codex/skills/life-os-protocol/SKILL.md`
+
+أو استنسخ المستودع مباشرةً إلى مجلد المهارات المفضل لديك:
+
+```bash
+git clone https://github.com/omxhub/life-os-skill.git ~/.claude/skills/life-os-protocol
+```
+
+### 3. ChatGPT / Claude Web / Grok / Gemini
+1. افتح ملف [`SKILL.md`](https://raw.githubusercontent.com/omxhub/life-os-skill/main/SKILL.md) بصيغة Raw وانسخ محتواه بالكامل.
+2. الصقه في محادثة جديدة (أو في التعليمات المخصصة / Gem / Project knowledge).
+3. أرسل `"ابدأ"` (أو `"Start"` بأي لغة تفضلها).
+
+## الترخيص
+
+رخصة MIT — © 2026 omxhub. راجع ملف [LICENSE](LICENSE).
