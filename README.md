@@ -10,16 +10,40 @@ An interactive **1-Day Life Reset & Life RPG Operating System** built around ide
 
 The skill enforces strict **Universal Language Adaptation**: whichever language you use in your first message (English, Arabic, Spanish, French, Japanese, etc.), the agent conducts the entire coaching session, blunt pattern analysis, autopilot interrupts, and final Life RPG Dashboard natively in that language—matching natural idioms rather than translating literally.
 
+## Available Modes
+
+- **Full 1-Day Protocol:** morning excavation → daytime autopilot interrupts → evening synthesis, ending in a complete Life RPG dashboard.
+- **Fast Audit (15 minutes):** 5 sharp questions that expose what you're lying to yourself about, plus a 7-day plan (30 min/day).
+- **Autopilot Check-In (2 minutes):** one interrupt question that recalibrates your next 30 minutes.
+
+## Safety
+
+The coach is blunt but bounded: it never diagnoses or gives medical advice, a crisis (self-harm, abuse, danger) stops the protocol and points to real help, and declining a question is always respected. Full rules in [`SKILL.md` → Safety & Boundaries](SKILL.md#safety--boundaries).
+
 ## Quick Install
 
 ### 1. Hermes Agent
+
 Clone the skill into your Hermes skills directory:
 
 ```bash
 git clone https://github.com/omxhub/life-os-skill.git ~/.hermes/skills/life-os-protocol
 ```
 
-*(Optional)* Add the 6 daily autopilot interrupt jobs from [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) to your Hermes cron schedule (`11:00`, `13:30`, `15:15`, `17:00`, `19:30`, and `21:00`).
+*(Optional)* Install the 6 daily autopilot interrupts with one command — they run at `11:00`, `13:30`, `15:15`, `17:00`, `19:30`, and `21:00` **in your timezone**:
+
+```bash
+# macOS / Linux / git-bash
+LIFE_OS_TZ=Asia/Riyadh LIFE_OS_DELIVER=telegram ./scripts/install-cron.sh
+```
+
+```powershell
+# Windows PowerShell
+$env:LIFE_OS_TZ="Asia/Riyadh"; $env:LIFE_OS_DELIVER="telegram"; .\scripts\install-cron.ps1
+```
+
+`LIFE_OS_TZ` takes any IANA zone (`Europe/London`, `America/New_York`, …); `LIFE_OS_DELIVER` is a Hermes delivery target (`local`, `telegram`, `origin`). The script is idempotent — re-running it never duplicates a job. [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) documents the exact jobs; Hermes itself stores them in `~/.hermes/cron/jobs.json` and does not import that file.
+
 
 ### 2. Claude Code / Cursor / Codex
 Copy `SKILL.md` into your agent's skills or rules directory:
@@ -61,6 +85,10 @@ MIT License — © 2026 omxhub. See [LICENSE](LICENSE).
 - **المراجعة السريعة (15 دقيقة):** 5 أسئلة حادة تكشف ما تكذب به على نفسك وتخرج لك خطة تنفيذ لـ 7 أيام (30 دقيقة يومياً).
 - **كسر الطيار الآلي (دقيقتان):** سؤال مفاجئ يعيد تركيزك خلال اليوم.
 
+## الأمان والحدود
+المدرّب صريح لكنه محدود بأطر واضحة: لا تشخيص ولا نصائح طبية، وأي إشارة أزمة (إيذاء النفس، عنف، خطر) توقف البروتوكول وتوجّهك إلى جهة مساعدة حقيقية، ورفضك لأي سؤال يُحترم دائماً. القواعد كاملة في [`SKILL.md` → Safety & Boundaries](SKILL.md#safety--boundaries).
+
+
 ## التثبيت السريع
 
 ### 1. Hermes Agent
@@ -74,7 +102,12 @@ git clone https://github.com/omxhub/life-os-skill.git ~/.hermes/skills/life-os-p
 
 <div dir="rtl">
 
-*(اختياري)* أضف مهام التنبيه اليومية الست لكسر الوضع التلقائي من ملف [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) إلى جدولة cron في Hermes (`11:00`، `13:30`، `15:15`، `17:00`، `19:30`، و`21:00`).
+*(اختياري)* ثبّت مهام التنبيه اليومية الست بأمر واحد — تعمل عند `11:00`، `13:30`، `15:15`، `17:00`، `19:30`، و`21:00` **بتوقيتك المحلي**:
+
+- `scripts/install-cron.sh` (macOS / Linux / git-bash)
+- `scripts/install-cron.ps1` (Windows PowerShell)
+
+حدّد المنطقة الزمنية والتوجيه بمتغيّري `LIFE_OS_TZ` (مثل `Asia/Riyadh`) و`LIFE_OS_DELIVER` (مثل `telegram` أو `local`). السكربت idempotent — إعادة تشغيله لا تكرّر المهام. ملف [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) يوثّق المهام فقط؛ Hermes يخزّنها في `~/.hermes/cron/jobs.json` ولا يستورد هذا الملف.
 
 ### 2. Claude Code / Cursor / Codex
 انسخ ملف `SKILL.md` إلى مجلد المهارات أو القواعد الخاص بالوكيل:
