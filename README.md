@@ -102,12 +102,28 @@ git clone https://github.com/omxhub/life-os-skill.git ~/.hermes/skills/life-os-p
 
 <div dir="rtl">
 
-*(اختياري)* ثبّت مهام التنبيه اليومية الست بأمر واحد — تعمل عند `11:00`، `13:30`، `15:15`، `17:00`، `19:30`، و`21:00` **بتوقيتك المحلي**:
+*(اختياري)* ثبّت مهام التنبيه اليومية الست بأمر واحد — تعمل عند `11:00`، `13:30`، `15:15`، `17:00`، `19:30`، و`21:00` **بتوقيتك المحلي** لا بتوقيت السيرفر:
 
-- `scripts/install-cron.sh` (macOS / Linux / git-bash)
-- `scripts/install-cron.ps1` (Windows PowerShell)
+</div>
 
-حدّد المنطقة الزمنية والتوجيه بمتغيّري `LIFE_OS_TZ` (مثل `Asia/Riyadh`) و`LIFE_OS_DELIVER` (مثل `telegram` أو `local`). السكربت idempotent — إعادة تشغيله لا تكرّر المهام. ملف [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) يوثّق المهام فقط؛ Hermes يخزّنها في `~/.hermes/cron/jobs.json` ولا يستورد هذا الملف.
+```bash
+# macOS / Linux / git-bash
+LIFE_OS_TZ=Asia/Riyadh LIFE_OS_DELIVER=telegram ./scripts/install-cron.sh
+```
+
+```powershell
+# Windows PowerShell
+$env:LIFE_OS_TZ="Asia/Riyadh"; $env:LIFE_OS_DELIVER="telegram"; .\scripts\install-cron.ps1
+```
+
+<div dir="rtl">
+
+- **`LIFE_OS_TZ`**: أي منطقة زمنية بصيغة IANA (`Asia/Riyadh`، `Europe/London`، `America/New_York`، …).
+- **`LIFE_OS_DELIVER`**: هدف التوصيل في Hermes (`local`، `telegram`، `origin`).
+- السكربت **idempotent** — إعادة تشغيله لا تكرّر أي مهمة، بل يطبع `skip` للمهام المثبّتة.
+- كل مهمة تُحمّل المهارة عبر `--skill life-os-protocol`، فالسؤال يُولَّد من بنك الأسئلة وبلغتك، لا من نص إنجليزي ثابت.
+- ملف [`adapters/hermes-cron.yaml`](adapters/hermes-cron.yaml) يوثّق المهام فقط؛ Hermes يخزّنها في `~/.hermes/cron/jobs.json` ولا يستورد هذا الملف.
+- للتحكم لاحقاً: `hermes cron list`، ثم `hermes cron pause <id>` أو `hermes cron remove <id>`.
 
 ### 2. Claude Code / Cursor / Codex
 انسخ ملف `SKILL.md` إلى مجلد المهارات أو القواعد الخاص بالوكيل:
