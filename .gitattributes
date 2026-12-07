@@ -1,0 +1,7 @@
+# Shell scripts must stay LF even on Windows checkouts, or bash fails with
+# "bad interpreter: /usr/bin/env bash^M".
+*.sh   text eol=lf
+*.ps1  text eol=crlf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf
